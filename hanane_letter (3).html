@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hanane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #ecdfc0;
+    --ink: #3c2f26;
+    --ink-soft: #5a4636;
+    --wax: #7a2331;
+    --wax-dark: #5a1a24;
+    --gold-soft: #c9a874;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: radial-gradient(ellipse at top, #2a2320 0%, #171310 70%);
+    font-family:'EB Garamond', serif;
+    color: var(--ink);
+    min-height:100vh;
+  }
+  ::selection{ background: var(--gold-soft); color: var(--ink); }
+
+  /* ---------- COVER ---------- */
+  #cover{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(ellipse at top, #2a2320 0%, #171310 75%);
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  #cover.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+  .cover-inner{ text-align:center; color:#e9dcc0; }
+  .cover-label{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic; letter-spacing:0.12em;
+    font-size:1rem; opacity:0.65; margin-bottom:2.2rem;
+  }
+  .seal{
+    width:132px; height:132px; border-radius:50%; margin:0 auto;
+    background: radial-gradient(circle at 35% 30%, #9c3040, var(--wax) 55%, var(--wax-dark) 100%);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55), inset 0 -6px 14px rgba(0,0,0,0.35), inset 0 4px 10px rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; position:relative; transition: transform 0.4s ease;
+  }
+  .seal:hover{ transform: scale(1.04); }
+  .seal::before{
+    content:"H";
+    font-family:'Cormorant Garamond', serif; font-weight:600;
+    font-size:3.1rem; color: rgba(255,230,210,0.85);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+  }
+  .cover-hint{ margin-top:1.8rem; font-size:0.85rem; letter-spacing:0.08em; opacity:0.5; font-style:italic; }
+  #cover.breaking .seal{ animation: crack-shake 0.5s ease; }
+  @keyframes crack-shake{
+    0%,100%{ transform: rotate(0deg); }
+    20%{ transform: rotate(-3deg); } 40%{ transform: rotate(3deg); }
+    60%{ transform: rotate(-2deg); } 80%{ transform: rotate(2deg); }
+  }
+
+  /* ---------- LETTER ---------- */
+  #letter{
+    max-width: 600px; margin:0 auto; padding: 8vh 1.2rem 12vh;
+    opacity:0; transition: opacity 1.2s ease 0.3s;
+  }
+  #letter.show{ opacity:1; }
+
+  .page{
+    position:relative;
+    background: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.25), transparent 40%), var(--paper);
+    padding: 3.4rem 2.6rem;
+    border-radius: 2px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.08), 0 12px 30px rgba(0,0,0,0.35), inset 0 0 60px rgba(120,90,50,0.08);
+  }
+  .salutation{
+    font-family:'Cormorant Garamond', serif; font-style:italic;
+    font-size:1.6rem; color: var(--ink); margin: 0 0 1.4rem;
+  }
+  .page p{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.28rem; line-height:1.75; font-style:italic;
+    color: var(--ink-soft); margin:0 0 1.2rem;
+  }
+  .page p:last-of-type{ margin-bottom:0; }
+
+  .stamp{
+    width:150px; height:150px; margin:1.6rem auto; border-radius:50%;
+    border: 2px solid var(--wax); display:flex; align-items:center; justify-content:center;
+    color: var(--wax); font-family:'Herr Von Muellerhoff', cursive; font-size:1.7rem;
+    line-height:1.2; padding: 1rem;
+  }
+  .signoff{
+    font-family:'Herr Von Muellerhoff', cursive; font-size:1.7rem;
+    color: var(--ink); margin-top:1.6rem; text-align:right;
+  }
+
+  /* ---------- REPLY ---------- */
+  .reply-box{ margin-top: 2.4rem; text-align:center; }
+  .reply-label{
+    font-family:'Cormorant Garamond', serif; font-style:italic;
+    color:#cbb98d; font-size:1.1rem; margin-bottom:1rem;
+  }
+  .reply-box textarea{
+    width:100%; max-width:420px;
+    font-family:'EB Garamond', serif; font-size:1.02rem; padding:0.8rem;
+    border-radius:6px; border:1px solid var(--gold-soft);
+    background: rgba(236,223,192,0.06); color:#f1e7cd; resize:vertical; min-height:70px;
+  }
+  .reply-box textarea:focus-visible{ outline: 2px solid var(--gold-soft); }
+  .copy-btn{
+    margin-top:0.8rem; font-family:'EB Garamond', serif; font-size:0.95rem;
+    padding: 0.55rem 1.3rem; background: transparent; border: 1px solid var(--gold-soft);
+    color:#e9dcc0; border-radius: 30px; cursor:pointer; transition: background 0.3s ease, color 0.3s ease;
+  }
+  .copy-btn:hover, .copy-btn:focus-visible{ background: var(--gold-soft); color:#241c15; }
+  .reply-note{ font-size:0.82rem; color:#a99a76; margin-top:0.6rem; font-style:italic; }
+
+  @media (max-width:520px){
+    .page{ padding:2.4rem 1.6rem; }
+    .page p{ font-size:1.12rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="cover">
+    <div class="cover-inner">
+      <div class="cover-label">a letter for Hanane</div>
+      <div class="seal" id="sealBtn" role="button" tabindex="0" aria-label="Break the seal to open the letter"></div>
+      <div class="cover-hint">break the seal</div>
+    </div>
+  </div>
+
+  <div id="letter">
+    <div class="page">
+      <p class="salutation">My dearest Hanane,</p>
+
+      <p>I know letters feel strange today — so I'll keep this one honest: something true, said once, without a screen to scroll past it. There are things I've wanted to tell you for a while now, and typing them into a chat never felt like enough, so here it is, slower, on paper, the way it should have been said from the start.</p>
+
+      <p>I first really noticed you back in high school, though we didn't speak until an Instagram DM, much later, changed that. Even back then, you had a way of walking into a room that made it hard to look anywhere else. I never said anything at the time, but I remember far more than you'd expect. Some people leave an impression without even trying, and you were always one of them.</p>
+
+      <p>This isn't just admiration from a distance. I wanted you to have something real: proof that someone sees you clearly, and stays anyway. It's easy to notice someone's face; it takes longer to notice their heart, and longer still to want to stay for it. I've had time, and I've used it well.</p>
+
+      <p>And if I'm honest, the truth is simpler than all these careful words: I still love you. I have for a while now. I'm not writing this expecting anything back, and if you don't feel the same, that's alright — I won't make it your burden to carry. I'll simply keep it for myself, quietly, the way I've kept it this long already.</p>
+
+      <p>I won't sign my name here. Not yet. But if you ever need proof of who wrote this, hold onto three words —</p>
+
+      <div class="stamp">man of<br>my word</div>
+
+      <p>If that means something to you, you already know where to find me. And if it doesn't yet, I hope this letter at least made you smile, even for a moment, on an otherwise ordinary day.</p>
+
+      <div class="signoff">— quietly, and completely yours</div>
+
+      <div class="reply-box">
+        <div class="reply-label">write back, if you'd like</div>
+        <textarea id="replyText" placeholder="whatever you want to say" rows="3"></textarea>
+        <br>
+        <button class="copy-btn" id="copyBtn">copy my reply</button>
+        <div class="reply-note" id="replyNote">paste it back into our chat whenever you're ready</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const cover = document.getElementById('cover');
+  const sealBtn = document.getElementById('sealBtn');
+  const letter = document.getElementById('letter');
+
+  function openLetter(){
+    cover.classList.add('breaking');
+    setTimeout(()=>{
+      cover.classList.add('hidden');
+      letter.classList.add('show');
+    }, 450);
+  }
+  sealBtn.addEventListener('click', openLetter);
+  sealBtn.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLetter(); }
+  });
+
+  const copyBtn = document.getElementById('copyBtn');
+  const replyText = document.getElementById('replyText');
+  const replyNote = document.getElementById('replyNote');
+  copyBtn.addEventListener('click', async ()=>{
+    const text = replyText.value.trim();
+    if(!text){ replyNote.textContent = "write something first"; return; }
+    try{
+      await navigator.clipboard.writeText(text);
+      replyNote.textContent = "copied — paste it back into our chat";
+    }catch(e){
+      replyNote.textContent = "couldn't copy automatically — select the text and copy it manually";
+    }
+  });
+</script>
+
+</body>
+</html>
